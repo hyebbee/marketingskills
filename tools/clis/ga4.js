@@ -155,25 +155,34 @@ async function main() {
       }
       break
 
+    // GA4 renamed conversions to key events (March 2024); the Admin API's
+    // conversionEvents resource is deprecated in favor of keyEvents.
+    // `conversions` stays as an alias so existing scripts keep working.
+    case 'key-events':
     case 'conversions':
       switch (sub) {
         case 'list': {
           const property = args.property
           if (!property) { result = { error: '--property required' }; break }
-          result = await api('GET', ADMIN_API, `/properties/${property}/conversionEvents`)
+          result = await api('GET', ADMIN_API, `/properties/${property}/keyEvents`)
           break
         }
         case 'create': {
           const property = args.property
           if (!property) { result = { error: '--property required' }; break }
           if (!args['event-name']) { result = { error: '--event-name required' }; break }
-          result = await api('POST', ADMIN_API, `/properties/${property}/conversionEvents`, {
+          const countingMethod = args['counting-method'] || 'ONCE_PER_EVENT'
+          if (!['ONCE_PER_EVENT', 'ONCE_PER_SESSION'].includes(countingMethod)) {
+            result = { error: '--counting-method must be ONCE_PER_EVENT or ONCE_PER_SESSION' }; break
+          }
+          result = await api('POST', ADMIN_API, `/properties/${property}/keyEvents`, {
             eventName: args['event-name'],
+            countingMethod,
           })
           break
         }
         default:
-          result = { error: 'Unknown conversions subcommand. Use: list, create' }
+          result = { error: 'Unknown key-events subcommand. Use: list, create' }
       }
       break
 
@@ -216,7 +225,7 @@ async function main() {
         usage: {
           reports: 'reports run --property <id> [--start-date <date>] [--end-date <date>] [--dimensions <dims>] [--metrics <metrics>] [--limit <rows>] [--offset <start-row>] [--order-bys <JSON array>]',
           realtime: 'realtime run --property <id> [--dimensions <dims>] [--metrics <metrics>]',
-          conversions: 'conversions [list|create] --property <id> [--event-name <name>]',
+          'key-events': 'key-events [list|create] --property <id> [--event-name <name>] [--counting-method ONCE_PER_EVENT|ONCE_PER_SESSION] (alias: conversions)',
           events: 'events send --measurement-id <id> --api-secret <secret> --client-id <id> --event-name <name> [--params <json>]',
         }
       }

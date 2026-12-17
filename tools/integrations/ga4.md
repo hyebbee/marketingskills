@@ -8,7 +8,7 @@ Web analytics platform for tracking user behavior, conversions, and marketing pe
 |-------------|-----------|-------|
 | API | ✓ | Data API for reports, Admin API for configuration |
 | MCP | ✓ | Available via Google Analytics MCP server |
-| CLI | - | Use gcloud for some operations |
+| CLI | ✓ | [ga4.js](../clis/ga4.js): reports, realtime, key events, Measurement Protocol |
 | SDK | ✓ | gtag.js, Google Analytics SDK for mobile |
 
 ## Authentication
@@ -30,7 +30,7 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runRep
 {
   "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
   "dimensions": [{"name": "sessionSource"}],
-  "metrics": [{"name": "sessions"}, {"name": "conversions"}]
+  "metrics": [{"name": "sessions"}, {"name": "keyEvents"}]
 }
 ```
 
@@ -45,21 +45,27 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runRea
 }
 ```
 
-### List conversion events
+### List key events (formerly conversions)
 
 ```bash
-GET https://analyticsadmin.googleapis.com/v1beta/properties/{property_id}/conversionEvents
+GET https://analyticsadmin.googleapis.com/v1beta/properties/{property_id}/keyEvents
 ```
 
-### Create a conversion event
+### Mark an event as a key event
 
 ```bash
-POST https://analyticsadmin.googleapis.com/v1beta/properties/{property_id}/conversionEvents
+POST https://analyticsadmin.googleapis.com/v1beta/properties/{property_id}/keyEvents
 
 {
-  "eventName": "purchase"
+  "eventName": "purchase",
+  "countingMethod": "ONCE_PER_EVENT"
 }
 ```
+
+GA4 renamed conversions to **key events** in March 2024. The `conversionEvents`
+resource and the `conversions` metric are deprecated; use `keyEvents` and the
+`keyEvents` metric (per-event: `keyEvents:purchase`). "Conversions" in GA4 now
+means key events imported into Google Ads.
 
 ## Client-Side Tracking
 
@@ -111,7 +117,7 @@ POST https://www.google-analytics.com/mp/collect?measurement_id={measurement_id}
 - `sessions` - Total sessions
 - `activeUsers` - Active users
 - `newUsers` - New users
-- `conversions` - Conversion events
+- `keyEvents` - Key events (formerly `conversions`)
 - `engagementRate` - Engaged sessions rate
 - `averageSessionDuration` - Session duration
 

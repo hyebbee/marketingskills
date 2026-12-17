@@ -8,7 +8,7 @@ Advertising platform for Facebook, Instagram, Messenger, and Audience Network.
 |-------------|-----------|-------|
 | API | ✓ | Marketing API for campaigns, audiences, reporting |
 | MCP | ✓ | Official remote server at `mcp.facebook.com/ads` (Meta Ads AI Connectors), open beta since 2026-04-29, read and write; see [Official MCP server](#official-mcp-server) |
-| CLI | - | Not available |
+| CLI | ✓ | [meta-ads.js](../clis/meta-ads.js); API version defaults to v26.0, override with `META_API_VERSION` |
 | SDK | ✓ | Official SDKs for Python, PHP, Node.js |
 
 ## Authentication
@@ -36,37 +36,37 @@ Use the Marketing API below when you need endpoints the connector doesn't expose
 ### Get ad accounts
 
 ```bash
-GET https://graph.facebook.com/v18.0/me/adaccounts?access_token={access_token}&fields=id,name,account_status
+GET https://graph.facebook.com/v26.0/me/adaccounts?access_token={access_token}&fields=id,name,account_status
 ```
 
 ### Get campaigns
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/campaigns?access_token={access_token}&fields=id,name,status,objective,daily_budget
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/campaigns?access_token={access_token}&fields=id,name,status,objective,daily_budget
 ```
 
 ### Get campaign insights
 
 ```bash
-GET https://graph.facebook.com/v18.0/{campaign_id}/insights?access_token={access_token}&fields=impressions,clicks,spend,actions,cost_per_action_type&date_preset=last_30d
+GET https://graph.facebook.com/v26.0/{campaign_id}/insights?access_token={access_token}&fields=impressions,clicks,spend,actions,cost_per_action_type&date_preset=last_30d
 ```
 
 ### Get ad sets
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/adsets?access_token={access_token}&fields=id,name,status,targeting,daily_budget,bid_amount
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/adsets?access_token={access_token}&fields=id,name,status,targeting,daily_budget,bid_amount
 ```
 
 ### Get ads
 
 ```bash
-GET https://graph.facebook.com/v18.0/{ad_set_id}/ads?access_token={access_token}&fields=id,name,status,creative
+GET https://graph.facebook.com/v26.0/{ad_set_id}/ads?access_token={access_token}&fields=id,name,status,creative
 ```
 
 ### Create campaign
 
 ```bash
-POST https://graph.facebook.com/v18.0/act_{ad_account_id}/campaigns
+POST https://graph.facebook.com/v26.0/act_{ad_account_id}/campaigns
 
 access_token={access_token}
 &name=Campaign Name
@@ -78,7 +78,7 @@ access_token={access_token}
 ### Update campaign status
 
 ```bash
-POST https://graph.facebook.com/v18.0/{campaign_id}
+POST https://graph.facebook.com/v26.0/{campaign_id}
 
 access_token={access_token}
 &status=ACTIVE
@@ -87,13 +87,13 @@ access_token={access_token}
 ### Get custom audiences
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/customaudiences?access_token={access_token}&fields=id,name,approximate_count
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/customaudiences?access_token={access_token}&fields=id,name,approximate_count
 ```
 
 ### Create lookalike audience
 
 ```bash
-POST https://graph.facebook.com/v18.0/act_{ad_account_id}/customaudiences
+POST https://graph.facebook.com/v26.0/act_{ad_account_id}/customaudiences
 
 access_token={access_token}
 &name=Lookalike - Top Customers

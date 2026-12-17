@@ -3,7 +3,10 @@
 const rawArgs = process.argv.slice(2)
 const TOKEN = process.env.META_ACCESS_TOKEN
 const DEFAULT_ACCOUNT_ID = process.env.META_AD_ACCOUNT_ID
-const BASE_URL = 'https://graph.facebook.com/v18.0'
+// Marketing API versions expire roughly a year after release; override with META_API_VERSION.
+// Changelog: https://developers.facebook.com/docs/graph-api/changelog
+const API_VERSION = process.env.META_API_VERSION || 'v26.0'
+const BASE_URL = `https://graph.facebook.com/${API_VERSION}`
 
 if ((!TOKEN) && rawArgs.length > 0) {
   console.error(JSON.stringify({ error: 'META_ACCESS_TOKEN environment variable required' }))
